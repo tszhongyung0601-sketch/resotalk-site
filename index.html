@@ -360,6 +360,17 @@ footer{background:#0b1410;color:#a9b8af;padding:36px 0;font-size:14px}
   .imgdemo__go br{display:none}
   .imgdemo__go svg{transform:rotate(90deg)}
 }
+
+/* ===== 手機主圖：照片在上、文字在下，不壓圖 ===== */
+@media (max-width:720px){
+  .hero{background:linear-gradient(180deg,#0b3524 0,#0b3524 42%,#07291b 78%,#081c14 100%)}
+  .hero__media{position:relative;inset:auto;z-index:auto;display:block;aspect-ratio:1/1;overflow:hidden}
+  .hero__media img{object-position:50% 20%}
+  .hero__media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,53,36,0) 62%,rgba(11,53,36,.65) 88%,#0b3524 100%)}
+  .hero__shade{display:none}
+  .hero__in{min-height:0;justify-content:flex-start;padding-top:22px;padding-bottom:56px}
+  .hero h1,.hero__lead{text-shadow:none}
+}
 </style>
 </head>
 <body>
