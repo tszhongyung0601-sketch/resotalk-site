@@ -374,7 +374,6 @@ footer{background:#0b1410;color:#a9b8af;padding:36px 0;font-size:14px}
 
 /* ===== 群組詞庫 ===== */
 .glo{grid-template-columns:1fr 1fr}
-.glo .glo__fig{order:0}
 .glo__cmds{margin-top:24px;border-top:1px solid var(--line)}
 .glo__cmds div{display:grid;grid-template-columns:148px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
 .glo__cmds dt{color:var(--muted);font-size:14.5px;line-height:1.6;padding-top:3px}
@@ -388,6 +387,31 @@ footer{background:#0b1410;color:#a9b8af;padding:36px 0;font-size:14px}
 @media (max-width:720px){
   .glo__cmds div{grid-template-columns:1fr;gap:4px;padding:12px 0}
   .glo__fig .glo__me{justify-self:center}
+}
+
+/* ===== 語音翻譯 ===== */
+.vo{grid-template-columns:1fr 1fr}
+.vo .vo__fig{order:0;grid-template-columns:1fr;gap:14px;padding:28px 30px 30px}
+.vo__fig .imgdemo__go{grid-auto-flow:column;justify-content:start;align-items:center;gap:10px;padding-left:6px}
+.vo__fig .imgdemo__go br{display:none}
+.vo__fig .imgdemo__go svg{transform:rotate(90deg)}
+.vo__fig .bubble{max-width:420px}
+.vo__name{font-size:11.5px;color:#48535f;padding-left:4px;margin-bottom:-4px}
+.vo__voice{display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;border-top-left-radius:6px;padding:10px 14px 10px 10px;box-shadow:0 1px 1px rgba(0,0,0,.07);width:max-content;max-width:100%}
+.vo__play{flex:none;width:32px;height:32px;border-radius:50%;background:#06C755;display:grid;place-items:center}
+.vo__play svg{width:14px;height:14px;fill:#fff;margin-left:2px}
+.vo__wave{display:flex;align-items:center;gap:3px;height:24px}
+.vo__wave i{display:block;width:3px;border-radius:2px;background:#8a97a5}
+.vo__time{font-size:12.5px;color:#66717d}
+.vo__script{font-size:13.5px;line-height:1.5;color:#3a444f;background:#f1f4f7;border-radius:10px;padding:7px 10px;margin-bottom:9px}
+.vo__script b{display:block;font-size:11.5px;color:#66717d;margin-bottom:1px}
+@media (max-width:900px){
+  .vo{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .vo__name{margin-bottom:0}
+  .vo .vo__fig{padding:22px 18px 24px}
+  .vo__fig .imgdemo__go{justify-content:center;padding-left:0}
 }
 </style>
 </head>
@@ -596,7 +620,7 @@ footer{background:#0b1410;color:#a9b8af;padding:36px 0;font-size:14px}
           <li><span>回覆那張照片，輸入 <code class="cmd">/img</code>；也可以在傳完圖片後 10 分鐘內輸入，或按選單上的「翻譯剛傳的圖片」</span></li>
           <li><span>譯文以文字貼回群組</span></li>
         </ol>
-        <p class="demo__note">圖片不會自動翻譯，只有輸入 <code class="cmd">/img</code> 時才處理那一張。1 張圖片算 3 則額度，圖中沒有文字或失敗不扣。語音、影片、檔案不處理。示意畫面，實際譯文以機器人在群組中的回覆為準。</p>
+        <p class="demo__note">圖片不會自動翻譯，只有輸入 <code class="cmd">/img</code> 時才處理那一張。1 張圖片算 3 則額度，圖中沒有文字或失敗不扣。影片、檔案不處理。示意畫面，實際譯文以機器人在群組中的回覆為準。</p>
       </div>
 
       <div class="imgdemo__fig" id="imgdemo">
@@ -630,6 +654,45 @@ footer{background:#0b1410;color:#a9b8af;padding:36px 0;font-size:14px}
                 <span data-k="n4" lang="vi">Phòng Quản lý</span>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="imgdemo vo" id="voice" data-reveal>
+      <div class="imgdemo__copy">
+        <p class="kicker">語音翻譯</p>
+        <h2 class="h2">不方便打字，<br>講一段語音也能翻。</h2>
+        <p class="lead">外籍夥伴打字慢、手上正在忙，直接傳語音到群組就好。機器人會回傳文字稿和翻譯，聽錯的地方對照文字稿就看得出來。</p>
+        <ol class="nsteps">
+          <li><span>把語音訊息傳到群組</span></li>
+          <li><span>回覆那則語音，輸入 <code class="cmd">/voice</code>；也可以在傳完語音後 10 分鐘內輸入</span></li>
+          <li><span>文字稿和譯文貼回群組</span></li>
+        </ol>
+        <p class="demo__note">語音不會自動翻譯，只有輸入 <code class="cmd">/voice</code> 時才處理那一則。約 3 分鐘內的語音，1 則算 3 則額度，聽不出內容不扣。辨識會受口音、雜音影響。示意畫面，實際譯文以機器人在群組中的回覆為準。</p>
+      </div>
+
+      <div class="imgdemo__fig vo__fig" id="vodemo">
+        <div class="imgdemo__col">
+          <span class="imgdemo__label">群組裡的語音</span>
+          <span class="vo__name" data-k="name">Minh</span>
+          <div class="vo__voice" aria-label="語音訊息 0:06">
+            <span class="vo__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+            <span class="vo__wave" aria-hidden="true"><i style="height:8px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:18px"></i><i style="height:24px"></i><i style="height:14px"></i><i style="height:9px"></i><i style="height:19px"></i><i style="height:13px"></i><i style="height:7px"></i><i style="height:15px"></i><i style="height:10px"></i></span>
+            <span class="vo__time">0:06</span>
+          </div>
+        </div>
+        <div class="imgdemo__go" aria-hidden="true">
+          <small>回覆語音<br>輸入</small>
+          <code class="cmd">/voice</code>
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+        <div class="imgdemo__col">
+          <span class="imgdemo__label">共鳴翻譯的回覆</span>
+          <div class="bubble">
+            <div class="quote"><b data-k="name">Minh</b><span>語音訊息</span></div>
+            <div class="vo__script"><b>文字稿</b><span data-k="v1" lang="vi">Máy số 3 bị hỏng rồi, cần người đến sửa gấp ạ.</span></div>
+            <div class="tr"><img class="flag" src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/tw.svg" alt="" width="22" height="17" loading="lazy"><span>3 號機壞了，需要人趕快來修。</span></div>
           </div>
         </div>
       </div>
@@ -708,7 +771,7 @@ footer{background:#0b1410;color:#a9b8af;padding:36px 0;font-size:14px}
       <article class="feat" data-reveal><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span><div><h3>不保存訊息內容</h3><p>文字僅用於即時翻譯。詳見<a href="https://line-translate-bot.jay12c.workers.dev/privacy">隱私權政策</a>。</p></div></article>
       <article class="feat" data-reveal><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6M2.5 20h19"/></svg></span><div><h3>額度透明，隨時可查</h3><p>輸入 <code class="cmd">/status</code> 查看到期日與本月用量。</p></div></article>
     </div>
-    <p class="disclaimer" style="margin-top:48px" data-reveal>目前自動翻譯<b>文字訊息</b>；圖片裡的文字可回覆該圖片輸入 <code class="cmd">/img</code> 翻譯（1 張圖片算 3 則額度）。語音、影片、檔案不處理。AI 翻譯可能有錯誤，勞動契約、工安指示、醫療用藥等重要事項請以專業翻譯為準。</p>
+    <p class="disclaimer" style="margin-top:48px" data-reveal>目前自動翻譯<b>文字訊息</b>；圖片裡的文字可回覆該圖片輸入 <code class="cmd">/img</code> 翻譯（1 張圖片算 3 則額度）；語音訊息可回覆該語音輸入 <code class="cmd">/voice</code> 翻譯（1 則算 3 則額度）。影片、檔案不處理。AI 翻譯可能有錯誤，勞動契約、工安指示、醫療用藥等重要事項請以專業翻譯為準。</p>
   </div>
 </section>
 
@@ -751,7 +814,7 @@ footer{background:#0b1410;color:#a9b8af;padding:36px 0;font-size:14px}
       <p class="plan__hint">加入群組後輸入 <code class="cmd">/buy</code></p>
     </article>
     <ul class="notes" data-reveal>
-      <li>每個群組每月可翻譯 <b>1500 則</b>（文字每則算 1 則，圖片翻譯每張算 3 則），用完當月暫停，次月 1 日（台灣時間）恢復。</li>
+      <li>每個群組每月可翻譯 <b>1500 則</b>（文字每則算 1 則，圖片翻譯每張、語音翻譯每則各算 3 則），用完當月暫停，次月 1 日（台灣時間）恢復。</li>
       <li>價格為新台幣；付款方式：<b>信用卡</b>，由<b>藍新金流</b>處理，本服務不會取得您的完整卡號。</li>
       <li>可開立發票，請聯絡客服提供抬頭與統一編號。</li>
       <li>新的群組首次訂閱享 7 天免費試用（試用期間翻譯總量上限 <b>300 則</b>）；曾經試用過的群組綁定後立即扣款。</li>
@@ -781,15 +844,15 @@ footer{background:#0b1410;color:#a9b8af;padding:36px 0;font-size:14px}
       </details>
       <details>
         <summary>每月 1500 則怎麼算？用完會怎樣？</summary>
-        <p>文字每則算 1 則，圖片翻譯每張算 3 則（圖中沒有文字或失敗不扣）；「好」「ok」「哈哈」與純表情、網址不計入。用完當月暫停，次月 1 日（台灣時間）恢復。隨時輸入 <code class="cmd">/status</code> 可查看到期日與本月用量。</p>
+        <p>文字每則算 1 則，圖片翻譯每張算 3 則（圖中沒有文字或失敗不扣），語音翻譯每則算 3 則（聽不出內容不扣）；「好」「ok」「哈哈」與純表情、網址不計入。用完當月暫停，次月 1 日（台灣時間）恢復。隨時輸入 <code class="cmd">/status</code> 可查看到期日與本月用量。</p>
       </details>
       <details>
         <summary>免費試用怎麼開始？需要綁信用卡嗎？</summary>
         <p>需要。新的群組首次訂閱月訂閱，享 7 天免費試用（試用期間翻譯總量上限 300 則）。綁定信用卡時，藍新金流會先授權 NT$10 以確認卡片有效，並立即取消，不會請款。試用結束後的首次扣款日才會第一次扣款 NT$99；在那之前輸入 <code class="cmd">/cancel</code> 取消，不會扣款。曾經試用過的群組綁定後立即扣款。</p>
       </details>
       <details>
-        <summary>圖片裡的文字也能翻譯嗎？</summary>
-        <p>目前自動翻譯文字訊息；圖片裡的文字可回覆該圖片輸入 <code class="cmd">/img</code> 翻譯（1 張圖片算 3 則額度），也可以在傳完圖片後 10 分鐘內輸入 <code class="cmd">/img</code>，或按選單上的「翻譯剛傳的圖片」。語音、影片、檔案不處理。</p>
+        <summary>圖片、語音也能翻譯嗎？</summary>
+        <p>目前自動翻譯文字訊息；圖片裡的文字可回覆該圖片輸入 <code class="cmd">/img</code> 翻譯（1 張圖片算 3 則額度），也可以在傳完圖片後 10 分鐘內輸入 <code class="cmd">/img</code>，或按選單上的「翻譯剛傳的圖片」。語音訊息可回覆該語音輸入 <code class="cmd">/voice</code>（或傳完語音後 10 分鐘內輸入），回傳文字稿與翻譯，約 3 分鐘內的語音，1 則算 3 則額度，聽不出內容不扣。影片、檔案不處理。</p>
       </details>
       <details>
         <summary>我們有自己的專有名詞，翻得準嗎？</summary>
@@ -909,30 +972,34 @@ footer{background:#0b1410;color:#a9b8af;padding:36px 0;font-size:14px}
       m3:'Được, nhớ đổi ca với tổ trưởng trước nhé.',
       n0:'THÔNG BÁO',n1:'Thứ Bảy tuần này toàn nhà máy cắt điện để bảo trì',
       n2:'Ca sáng vẫn đi làm bình thường',n3:'Ca chiều và ca đêm nghỉ một ngày',n4:'Phòng Quản lý',
-      g1:'2 giờ chiều lắp khuôn vào máy ép phun.'},
+      g1:'2 giờ chiều lắp khuôn vào máy ép phun.',
+      v1:'Máy số 3 bị hỏng rồi, cần người đến sửa gấp ạ.'},
     id:{flag:'id',name:'Budi',initial:'B',
       m1:'Besok lembur mulai jam 7 pagi, jangan lupa pakai helm pengaman.',
       m2:'Baik, Pak. Hari Sabtu saya boleh izin libur satu hari?',
       m3:'Boleh, jangan lupa tukar shift dulu dengan ketua regu.',
       n0:'PENGUMUMAN',n1:'Sabtu ini listrik seluruh pabrik dipadamkan untuk perawatan',
       n2:'Shift pagi tetap masuk seperti biasa',n3:'Shift sore dan shift malam libur satu hari',n4:'Bagian Manajemen',
-      g1:'Jam 2 siang pasang cetakan ke mesin injeksi.'},
+      g1:'Jam 2 siang pasang cetakan ke mesin injeksi.',
+      v1:'Mesin nomor 3 rusak, perlu orang datang untuk segera memperbaiki.'},
     th:{flag:'th',name:'Somchai',initial:'S',
       m1:'พรุ่งนี้เริ่มทำโอทีตอน 7 โมงเช้า อย่าลืมใส่หมวกนิรภัยนะ',
       m2:'รับทราบครับ วันเสาร์ผมขอลาหยุดหนึ่งวันได้ไหมครับ',
       m3:'ได้ อย่าลืมแลกกะกับหัวหน้าทีมก่อนนะ',
       n0:'ประกาศ',n1:'วันเสาร์นี้ทั้งโรงงานจะดับไฟเพื่อซ่อมบำรุง',
       n2:'กะเช้าทำงานตามปกติ',n3:'กะบ่ายและกะดึกหยุดงานหนึ่งวัน',n4:'ฝ่ายบริหาร',
-      g1:'บ่ายสองโมงติดตั้งแม่พิมพ์เข้ากับเครื่องฉีดพลาสติก'},
+      g1:'บ่ายสองโมงติดตั้งแม่พิมพ์เข้ากับเครื่องฉีดพลาสติก',
+      v1:'เครื่องหมายเลข 3 เสียแล้วครับ ต้องการคนมาซ่อมด่วน'},
     fil:{flag:'ph',name:'Jun',initial:'J',
       m1:'Bukas ng 7 ng umaga magsisimula ang overtime, huwag kalimutang magsuot ng helmet.',
       m2:'Sige po. Puwede po ba akong mag-leave nang isang araw sa Sabado?',
       m3:'Puwede, pero makipagpalit ka muna ng shift sa team leader.',
       n0:'PAUNAWA',n1:'Ngayong Sabado, walang kuryente sa buong pabrika dahil sa maintenance',
       n2:'Tuloy ang pasok ng morning shift',n3:'Walang pasok nang isang araw ang afternoon shift at night shift',n4:'Pamunuan',
-      g1:'Alas-2 ng hapon, ikakabit ang molde sa injection machine.'}
+      g1:'Alas-2 ng hapon, ikakabit ang molde sa injection machine.',
+      v1:'Sira na po ang makina number 3, kailangan po ng mag-aayos agad.'}
   };
-  var chips=doc.querySelectorAll('.chip'), imgdemo=doc.getElementById('imgdemo'), glodemo=doc.getElementById('glodemo');
+  var chips=doc.querySelectorAll('.chip'), imgdemo=doc.getElementById('imgdemo'), glodemo=doc.getElementById('glodemo'), vodemo=doc.getElementById('vodemo');
   function fill(root,d,code){
     root.querySelectorAll('[data-k]').forEach(function(el){
       var v=d[el.getAttribute('data-k')];
@@ -947,6 +1014,7 @@ footer{background:#0b1410;color:#a9b8af;padding:36px 0;font-size:14px}
     fill(chat,d,code);
     if(imgdemo){fill(imgdemo,d,code);}
     if(glodemo){fill(glodemo,d,code);}
+    if(vodemo){fill(vodemo,d,code);}
     chips.forEach(function(c){c.setAttribute('aria-pressed',c.getAttribute('data-lang')===code?'true':'false');});
     // 重新播放對話動畫
     chat.classList.remove('is-in'); void chat.offsetWidth; chat.classList.add('is-in');
