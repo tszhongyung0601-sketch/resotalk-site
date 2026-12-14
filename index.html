@@ -371,6 +371,24 @@ footer{background:#0b1410;color:#a9b8af;padding:36px 0;font-size:14px}
   .hero__in{min-height:0;justify-content:flex-start;padding-top:22px;padding-bottom:56px}
   .hero h1,.hero__lead{text-shadow:none}
 }
+
+/* ===== 群組詞庫 ===== */
+.glo{grid-template-columns:1fr 1fr}
+.glo .glo__fig{order:0}
+.glo__cmds{margin-top:24px;border-top:1px solid var(--line)}
+.glo__cmds div{display:grid;grid-template-columns:148px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.glo__cmds dt{color:var(--muted);font-size:14.5px;line-height:1.6;padding-top:3px}
+.glo__cmds dd{font-size:15px;line-height:1.75}
+.glo__cmds .cmd{display:inline-block;white-space:normal;margin:2px 6px 2px 0}
+.glo__fig .glo__me{background:#9eea8c;border-top-left-radius:18px;border-top-right-radius:6px;font-weight:500;justify-self:end}
+.glo__gloss{font-size:12.5px;line-height:1.5;color:#48535f;padding:0 4px}
+@media (max-width:900px){
+  .glo{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .glo__cmds div{grid-template-columns:1fr;gap:4px;padding:12px 0}
+  .glo__fig .glo__me{justify-self:center}
+}
 </style>
 </head>
 <body>
@@ -617,6 +635,41 @@ footer{background:#0b1410;color:#a9b8af;padding:36px 0;font-size:14px}
       </div>
     </div>
 
+    <div class="imgdemo glo" id="glossary" data-reveal>
+      <div class="imgdemo__copy">
+        <p class="kicker">群組詞庫</p>
+        <h2 class="h2">你們的行話，<br>也翻得對。</h2>
+        <p class="lead">工廠、宗教團體、看護單位常有外人看不懂的用語，通用翻譯容易翻錯。在群組裡用中文告訴機器人一次，之後的文字和圖片翻譯都照這個意思翻。</p>
+        <dl class="glo__cmds">
+          <div><dt>新增或修改用語</dt><dd><code class="cmd">/詞 上模 = 把模具裝到射出機上</code><code class="cmd">/詞 畢班 = 研究班課程結束，不是下班</code></dd></div>
+          <div><dt>查看、刪除</dt><dd><code class="cmd">/詞</code><code class="cmd">/詞 刪除 上模</code></dd></div>
+          <div><dt>說明場合（可不設）</dt><dd><code class="cmd">/情境 塑膠射出工廠現場</code></dd></div>
+          <div><dt>多個群組共用</dt><dd>原群組輸入 <code class="cmd">/詞 分享</code>取得分享碼（24 小時有效），其他群組輸入 <code class="cmd">/詞 複製 分享碼</code></dd></div>
+        </dl>
+        <p class="demo__note">每個群組最多 60 個詞，設定詞庫不扣翻譯額度。只有詞庫管理者（啟用、訂閱或第一位設定的人）可以修改。詞庫能大幅減少誤譯，但 AI 翻譯仍可能出錯，重要事項請以專業翻譯為準。示意畫面，實際譯文以機器人在群組中的回覆為準。</p>
+      </div>
+
+      <div class="imgdemo__fig glo__fig" id="glodemo">
+        <div class="imgdemo__col">
+          <span class="imgdemo__label">在群組教一次</span>
+          <div class="bubble glo__me">/詞 上模 = 把模具裝到射出機上</div>
+          <div class="bubble glo__me">/情境 塑膠射出工廠現場</div>
+        </div>
+        <div class="imgdemo__go" aria-hidden="true">
+          <small>之後的<br>翻譯</small>
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+        <div class="imgdemo__col">
+          <span class="imgdemo__label">共鳴翻譯的回覆</span>
+          <div class="bubble">
+            <div class="quote"><b>陳課長</b><span>下午兩點上模</span></div>
+            <div class="tr"><img class="flag" data-flag src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/vn.svg" alt="" width="22" height="17" loading="lazy"><span data-k="g1" lang="vi">2 giờ chiều lắp khuôn vào máy ép phun.</span></div>
+          </div>
+          <span class="glo__gloss">照詞庫的意思翻：下午兩點把模具裝到射出機上</span>
+        </div>
+      </div>
+    </div>
+
     <div class="langrow" id="languages" data-reveal>
       <h3>中文 ⇄ <span class="bignum">12</span> 種語言</h3>
       <p>一個群組可同時翻成最多 4 種外語。同事來自哪裡，就用哪裡的話。</p>
@@ -651,7 +704,7 @@ footer{background:#0b1410;color:#a9b8af;padding:36px 0;font-size:14px}
       <article class="feat" data-reveal><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg></span><div><h3>12 種語言，最多同時翻 4 種</h3><p>多國籍的團隊，一個群組就夠用。</p></div></article>
       <article class="feat" data-reveal><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 20v-1.5a4 4 0 0 0-4-4h-5a4 4 0 0 0-4 4V20"/><circle cx="9" cy="7.5" r="3.5"/><path d="m16.5 11 2 2 3.5-4"/></svg></span><div><h3>外籍夥伴不用設定</h3><p>直接用自己的語言打字即可。</p></div></article>
       <article class="feat" data-reveal><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h3v3.5L11.5 17H20a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1z"/><path d="M8 9h8M8 12.5h5"/></svg></span><div><h3>誰說的，一眼對上</h3><p>譯文會引用原訊息，並用國旗標示語言。</p></div></article>
-      <article class="feat" data-reveal><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 18h19M4.5 18v-2.5a7.5 7.5 0 0 1 15 0V18M9.5 8.5V13M14.5 8.5V13"/></svg></span><div><h3>聽得懂工作現場的話</h3><p>針對排班、加班、薪資、宿舍、安全提醒等職場對話調整。</p></div></article>
+      <article class="feat" data-reveal><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 18h19M4.5 18v-2.5a7.5 7.5 0 0 1 15 0V18M9.5 8.5V13M14.5 8.5V13"/></svg></span><div><h3>聽得懂工作現場的話</h3><p>針對排班、加班、薪資、宿舍、安全提醒等職場對話調整；自家用語用 <a href="#glossary">群組詞庫</a> 教一次就記住。</p></div></article>
       <article class="feat" data-reveal><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span><div><h3>不保存訊息內容</h3><p>文字僅用於即時翻譯。詳見<a href="https://line-translate-bot.jay12c.workers.dev/privacy">隱私權政策</a>。</p></div></article>
       <article class="feat" data-reveal><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6M2.5 20h19"/></svg></span><div><h3>額度透明，隨時可查</h3><p>輸入 <code class="cmd">/status</code> 查看到期日與本月用量。</p></div></article>
     </div>
@@ -737,6 +790,10 @@ footer{background:#0b1410;color:#a9b8af;padding:36px 0;font-size:14px}
       <details>
         <summary>圖片裡的文字也能翻譯嗎？</summary>
         <p>目前自動翻譯文字訊息；圖片裡的文字可回覆該圖片輸入 <code class="cmd">/img</code> 翻譯（1 張圖片算 3 則額度），也可以在傳完圖片後 10 分鐘內輸入 <code class="cmd">/img</code>，或按選單上的「翻譯剛傳的圖片」。語音、影片、檔案不處理。</p>
+      </details>
+      <details>
+        <summary>我們有自己的專有名詞，翻得準嗎？</summary>
+        <p>可以用群組詞庫教機器人。在群組輸入 <code class="cmd">/詞 上模 = 把模具裝到射出機上</code>，之後的翻譯就照這個意思翻；也可以用 <code class="cmd">/情境 食品工廠產線</code> 說明場合。每個群組最多 60 個詞，設定詞庫不扣翻譯額度，只有詞庫管理者可以修改；用 <code class="cmd">/詞 分享</code> 可以把詞庫複製到其他群組。詞庫能大幅減少誤譯，但不保證百分之百正確。</p>
       </details>
       <details>
         <summary>怎麼取消訂閱？可以退費嗎？</summary>
@@ -851,27 +908,31 @@ footer{background:#0b1410;color:#a9b8af;padding:36px 0;font-size:14px}
       m2:'Dạ em biết rồi ạ. Thứ bảy em xin nghỉ một ngày được không ạ?',
       m3:'Được, nhớ đổi ca với tổ trưởng trước nhé.',
       n0:'THÔNG BÁO',n1:'Thứ Bảy tuần này toàn nhà máy cắt điện để bảo trì',
-      n2:'Ca sáng vẫn đi làm bình thường',n3:'Ca chiều và ca đêm nghỉ một ngày',n4:'Phòng Quản lý'},
+      n2:'Ca sáng vẫn đi làm bình thường',n3:'Ca chiều và ca đêm nghỉ một ngày',n4:'Phòng Quản lý',
+      g1:'2 giờ chiều lắp khuôn vào máy ép phun.'},
     id:{flag:'id',name:'Budi',initial:'B',
       m1:'Besok lembur mulai jam 7 pagi, jangan lupa pakai helm pengaman.',
       m2:'Baik, Pak. Hari Sabtu saya boleh izin libur satu hari?',
       m3:'Boleh, jangan lupa tukar shift dulu dengan ketua regu.',
       n0:'PENGUMUMAN',n1:'Sabtu ini listrik seluruh pabrik dipadamkan untuk perawatan',
-      n2:'Shift pagi tetap masuk seperti biasa',n3:'Shift sore dan shift malam libur satu hari',n4:'Bagian Manajemen'},
+      n2:'Shift pagi tetap masuk seperti biasa',n3:'Shift sore dan shift malam libur satu hari',n4:'Bagian Manajemen',
+      g1:'Jam 2 siang pasang cetakan ke mesin injeksi.'},
     th:{flag:'th',name:'Somchai',initial:'S',
       m1:'พรุ่งนี้เริ่มทำโอทีตอน 7 โมงเช้า อย่าลืมใส่หมวกนิรภัยนะ',
       m2:'รับทราบครับ วันเสาร์ผมขอลาหยุดหนึ่งวันได้ไหมครับ',
       m3:'ได้ อย่าลืมแลกกะกับหัวหน้าทีมก่อนนะ',
       n0:'ประกาศ',n1:'วันเสาร์นี้ทั้งโรงงานจะดับไฟเพื่อซ่อมบำรุง',
-      n2:'กะเช้าทำงานตามปกติ',n3:'กะบ่ายและกะดึกหยุดงานหนึ่งวัน',n4:'ฝ่ายบริหาร'},
+      n2:'กะเช้าทำงานตามปกติ',n3:'กะบ่ายและกะดึกหยุดงานหนึ่งวัน',n4:'ฝ่ายบริหาร',
+      g1:'บ่ายสองโมงติดตั้งแม่พิมพ์เข้ากับเครื่องฉีดพลาสติก'},
     fil:{flag:'ph',name:'Jun',initial:'J',
       m1:'Bukas ng 7 ng umaga magsisimula ang overtime, huwag kalimutang magsuot ng helmet.',
       m2:'Sige po. Puwede po ba akong mag-leave nang isang araw sa Sabado?',
       m3:'Puwede, pero makipagpalit ka muna ng shift sa team leader.',
       n0:'PAUNAWA',n1:'Ngayong Sabado, walang kuryente sa buong pabrika dahil sa maintenance',
-      n2:'Tuloy ang pasok ng morning shift',n3:'Walang pasok nang isang araw ang afternoon shift at night shift',n4:'Pamunuan'}
+      n2:'Tuloy ang pasok ng morning shift',n3:'Walang pasok nang isang araw ang afternoon shift at night shift',n4:'Pamunuan',
+      g1:'Alas-2 ng hapon, ikakabit ang molde sa injection machine.'}
   };
-  var chips=doc.querySelectorAll('.chip'), imgdemo=doc.getElementById('imgdemo');
+  var chips=doc.querySelectorAll('.chip'), imgdemo=doc.getElementById('imgdemo'), glodemo=doc.getElementById('glodemo');
   function fill(root,d,code){
     root.querySelectorAll('[data-k]').forEach(function(el){
       var v=d[el.getAttribute('data-k')];
@@ -885,6 +946,7 @@ footer{background:#0b1410;color:#a9b8af;padding:36px 0;font-size:14px}
     var d=DEMO[code]; if(!d){return;}
     fill(chat,d,code);
     if(imgdemo){fill(imgdemo,d,code);}
+    if(glodemo){fill(glodemo,d,code);}
     chips.forEach(function(c){c.setAttribute('aria-pressed',c.getAttribute('data-lang')===code?'true':'false');});
     // 重新播放對話動畫
     chat.classList.remove('is-in'); void chat.offsetWidth; chat.classList.add('is-in');
