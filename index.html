@@ -372,6 +372,22 @@ footer{background:#0b1410;color:#a9b8af;padding:36px 0;font-size:14px}
   .hero h1,.hero__lead{text-shadow:none}
 }
 
+/* ===== 主圖輪播 ===== */
+.hero__slide{position:absolute;inset:0;display:block;opacity:0;transition:opacity 1.4s ease}
+.hero__slide.is-on{opacity:1}
+.live__set{display:grid;gap:10px}
+.live__set[hidden]{display:none}
+.hero__dots{position:absolute;left:24px;bottom:30px;display:flex;align-items:center;gap:2px;z-index:2}
+.hero__dots[hidden]{display:none}
+.hero__dots button{width:22px;height:22px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;transition:width .35s ease}
+.hero__dots button::before{content:"";width:9px;height:9px;border-radius:999px;background:rgba(255,255,255,.55);transition:width .35s ease,background .35s ease}
+.hero__dots button[aria-current="true"]{width:38px}
+.hero__dots button[aria-current="true"]::before{width:28px;background:var(--orange-bright)}
+@media (prefers-reduced-motion:reduce){.hero__slide,.hero__dots button,.hero__dots button::before{transition:none}}
+@media (max-width:720px){
+  .hero__dots{left:12px;top:-34px;bottom:auto}
+}
+
 /* ===== 群組詞庫 ===== */
 .glo{grid-template-columns:1fr 1fr}
 .glo__cmds{margin-top:24px;border-top:1px solid var(--line)}
@@ -449,10 +465,16 @@ footer{background:#0b1410;color:#a9b8af;padding:36px 0;font-size:14px}
 
 <!-- ===== 主圖像 ===== -->
 <section class="hero" id="intro">
-  <picture class="hero__media">
-    <source media="(max-width:720px)" srcset="assets/hero-mobile.jpg">
-    <img src="assets/hero-desktop.jpg" alt="工廠裡，台灣主管與外籍同事一起看著手機上的 LINE 群組訊息" fetchpriority="high" onerror="var p=this.parentNode,s=p.querySelector('source');if(s){s.remove()}else{p.remove()}">
-  </picture>
+  <div class="hero__media">
+    <picture class="hero__slide is-on" data-live="factory">
+      <source media="(max-width:720px)" srcset="assets/hero-mobile.jpg">
+      <img src="assets/hero-desktop.jpg" alt="工廠裡，台灣主管與外籍同事一起看著手機上的 LINE 群組訊息" fetchpriority="high" onerror="var p=this.parentNode,s=p.querySelector('source');if(s){s.remove()}else{p.remove()}">
+    </picture>
+    <picture class="hero__slide hero__slide--home" data-live="home">
+      <source media="(max-width:720px)" srcset="assets/hero2-mobile.jpg">
+      <img src="assets/hero2-desktop.jpg" alt="家裡，台灣雇主與印尼籍幫傭一起看著手機上的 LINE 訊息" decoding="async" onerror="var p=this.parentNode,s=p.querySelector('source');if(s){s.remove()}else{p.remove()}">
+    </picture>
+  </div>
   <div class="hero__shade"></div>
   <div class="wrap hero__in">
     <div class="hero__text">
@@ -468,14 +490,27 @@ footer{background:#0b1410;color:#a9b8af;padding:36px 0;font-size:14px}
       </div>
       <p class="hero__note"><span>新群組免費試用 7 天</span><span>之後 NT$99／月</span><span>中文與 12 種語言互譯</span></p>
     </div>
+    <div class="hero__dots" hidden></div>
     <div class="hero__live" aria-hidden="true">
       <span class="live__tag">LINE 群組裡會看到的樣子</span>
-      <div class="msg msg--me"><div class="bubble">明天早上 7 點開始加班，記得戴安全帽。</div></div>
-      <div class="msg msg--bot">
-        <span class="avatar avatar--bot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></span>
-        <div class="bubble">
-          <div class="quote"><b>陳課長</b><span>明天早上 7 點開始加班，記得戴安全帽。</span></div>
-          <div class="tr"><img class="flag" src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/vn.svg" alt="" width="22" height="17"><span lang="vi">Sáng mai 7 giờ bắt đầu tăng ca, nhớ đội mũ bảo hộ nhé.</span></div>
+      <div class="live__set" data-live="factory">
+        <div class="msg msg--me"><div class="bubble">明天早上 7 點開始加班，記得戴安全帽。</div></div>
+        <div class="msg msg--bot">
+          <span class="avatar avatar--bot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></span>
+          <div class="bubble">
+            <div class="quote"><b>陳課長</b><span>明天早上 7 點開始加班，記得戴安全帽。</span></div>
+            <div class="tr"><img class="flag" src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/vn.svg" alt="" width="22" height="17"><span lang="vi">Sáng mai 7 giờ bắt đầu tăng ca, nhớ đội mũ bảo hộ nhé.</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="live__set" data-live="home" hidden>
+        <div class="msg msg--me"><div class="bubble">阿嬤下午三點要回診，記得帶健保卡喔。</div></div>
+        <div class="msg msg--bot">
+          <span class="avatar avatar--bot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></span>
+          <div class="bubble">
+            <div class="quote"><b>林太太</b><span>阿嬤下午三點要回診，記得帶健保卡喔。</span></div>
+            <div class="tr"><img class="flag" src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/id.svg" alt="" width="22" height="17"><span lang="id">Nenek jam 3 sore harus kontrol ke dokter, jangan lupa bawa kartu asuransi kesehatan ya.</span></div>
+          </div>
         </div>
       </div>
     </div>
@@ -1020,6 +1055,34 @@ footer{background:#0b1410;color:#a9b8af;padding:36px 0;font-size:14px}
     chat.classList.remove('is-in'); void chat.offsetWidth; chat.classList.add('is-in');
   }
   chips.forEach(function(c){c.addEventListener('click',function(){setLang(c.getAttribute('data-lang'));});});
+
+  // 主圖輪播
+  var media=doc.querySelector('.hero__media'), dots=doc.querySelector('.hero__dots'), lives=doc.querySelectorAll('.live__set');
+  if(media&&dots){
+    var cur=0, timer=null, still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var slides=function(){return Array.prototype.slice.call(media.querySelectorAll('.hero__slide'));};
+    var show=function(i){
+      var s=slides(); if(!s.length){return;}
+      cur=(i+s.length)%s.length;
+      s.forEach(function(el,k){el.classList.toggle('is-on',k===cur);});
+      var key=s[cur].getAttribute('data-live');
+      Array.prototype.forEach.call(lives,function(el){el.hidden=el.getAttribute('data-live')!==key;});
+      if(dots.children.length!==s.length){
+        dots.innerHTML='';
+        s.forEach(function(el,k){
+          var b=doc.createElement('button'); b.type='button'; b.setAttribute('aria-label','第 '+(k+1)+' 張主圖');
+          b.addEventListener('click',function(){show(k);restart();});
+          dots.appendChild(b);
+        });
+      }
+      dots.hidden=s.length<2;
+      Array.prototype.forEach.call(dots.children,function(b,k){b.setAttribute('aria-current',k===cur?'true':'false');});
+    };
+    var restart=function(){if(timer){clearInterval(timer);} if(!still){timer=setInterval(function(){show(cur+1);},6500);}};
+    show(0); restart();
+    // 圖片載入失敗時那張會被移除，重新整理圓點
+    if(window.MutationObserver){new MutationObserver(function(){show(cur);}).observe(media,{childList:true});}
+  }
 })();
 </script>
 </body>
