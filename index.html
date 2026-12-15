@@ -377,15 +377,25 @@ footer{background:#0b1410;color:#a9b8af;padding:36px 0;font-size:14px}
 .hero__slide.is-on{opacity:1}
 .live__set{display:grid;gap:10px}
 .live__set[hidden]{display:none}
-.hero__dots{position:absolute;left:24px;bottom:30px;display:flex;align-items:center;gap:2px;z-index:2}
+.hero__slide img{transform:scale(1.07);transition:transform 7.5s ease-out}
+.hero__slide.is-on img{transform:scale(1)}
+.hero__dots{position:absolute;left:24px;bottom:28px;display:flex;align-items:center;gap:8px;z-index:2}
 .hero__dots[hidden]{display:none}
-.hero__dots button{width:22px;height:22px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;transition:width .35s ease}
-.hero__dots button::before{content:"";width:9px;height:9px;border-radius:999px;background:rgba(255,255,255,.55);transition:width .35s ease,background .35s ease}
-.hero__dots button[aria-current="true"]{width:38px}
-.hero__dots button[aria-current="true"]::before{width:28px;background:var(--orange-bright)}
-@media (prefers-reduced-motion:reduce){.hero__slide,.hero__dots button,.hero__dots button::before{transition:none}}
+.hero__dots button{font:600 15px/1 var(--sans);color:#fff;background:rgba(5,20,13,.58);border:1px solid rgba(255,255,255,.32);border-radius:999px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .25s ease,color .25s ease,border-color .25s ease}
+.hero__dots button:hover{border-color:rgba(255,255,255,.7)}
+.hero__arrow{width:44px;height:44px;padding:0;display:grid;place-items:center}
+.hero__arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.hero__tab{position:relative;overflow:hidden;height:44px;padding:0 20px;display:inline-flex;align-items:center;gap:8px}
+.hero__tab b{font:700 12px/1 var(--sans);opacity:.7}
+.hero__tab[aria-current="true"]{background:#fff;color:#04602f;border-color:#fff}
+.hero__tab::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--orange-bright)}
+.hero__tab.is-run::after{animation:heroRun var(--hero-dur,6.5s) linear forwards}
+@keyframes heroRun{to{width:100%}}
+@media (prefers-reduced-motion:reduce){.hero__slide,.hero__slide img,.hero__dots button{transition:none}.hero__slide img{transform:none}.hero__tab.is-run::after{animation:none}}
 @media (max-width:720px){
-  .hero__dots{left:12px;top:-34px;bottom:auto}
+  .hero__dots{left:12px;right:12px;top:-52px;bottom:auto;gap:6px}
+  .hero__arrow{width:36px;height:36px}
+  .hero__tab{height:36px;padding:0 14px;font-size:13.5px}
 }
 
 /* ===== 群組詞庫 ===== */
@@ -466,11 +476,11 @@ footer{background:#0b1410;color:#a9b8af;padding:36px 0;font-size:14px}
 <!-- ===== 主圖像 ===== -->
 <section class="hero" id="intro">
   <div class="hero__media">
-    <picture class="hero__slide is-on" data-live="factory">
+    <picture class="hero__slide is-on" data-live="factory" data-label="工廠現場">
       <source media="(max-width:720px)" srcset="assets/hero-mobile.jpg">
       <img src="assets/hero-desktop.jpg" alt="工廠裡，台灣主管與外籍同事一起看著手機上的 LINE 群組訊息" fetchpriority="high" onerror="var p=this.parentNode,s=p.querySelector('source');if(s){s.remove()}else{p.remove()}">
     </picture>
-    <picture class="hero__slide hero__slide--home" data-live="home">
+    <picture class="hero__slide hero__slide--home" data-live="home" data-label="居家照顧">
       <source media="(max-width:720px)" srcset="assets/hero2-mobile.jpg">
       <img src="assets/hero2-desktop.jpg" alt="家裡，台灣雇主與印尼籍幫傭一起看著手機上的 LINE 訊息" decoding="async" onerror="var p=this.parentNode,s=p.querySelector('source');if(s){s.remove()}else{p.remove()}">
     </picture>
@@ -1067,18 +1077,33 @@ footer{background:#0b1410;color:#a9b8af;padding:36px 0;font-size:14px}
       s.forEach(function(el,k){el.classList.toggle('is-on',k===cur);});
       var key=s[cur].getAttribute('data-live');
       Array.prototype.forEach.call(lives,function(el){el.hidden=el.getAttribute('data-live')!==key;});
-      if(dots.children.length!==s.length){
+      var tabs=dots.querySelectorAll('.hero__tab');
+      if(tabs.length!==s.length){
         dots.innerHTML='';
+        var arrow=function(dir,label,path){
+          var b=doc.createElement('button'); b.type='button'; b.className='hero__arrow'; b.setAttribute('aria-label',label);
+          b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>';
+          b.addEventListener('click',function(){show(cur+dir);restart();});
+          return b;
+        };
+        dots.appendChild(arrow(-1,'上一張主圖','M15 5l-7 7 7 7'));
         s.forEach(function(el,k){
-          var b=doc.createElement('button'); b.type='button'; b.setAttribute('aria-label','第 '+(k+1)+' 張主圖');
+          var b=doc.createElement('button'); b.type='button'; b.className='hero__tab';
+          b.innerHTML='<b>0'+(k+1)+'</b>'+(el.getAttribute('data-label')||('第 '+(k+1)+' 張'));
           b.addEventListener('click',function(){show(k);restart();});
           dots.appendChild(b);
         });
+        dots.appendChild(arrow(1,'下一張主圖','M9 5l7 7-7 7'));
+        tabs=dots.querySelectorAll('.hero__tab');
       }
       dots.hidden=s.length<2;
-      Array.prototype.forEach.call(dots.children,function(b,k){b.setAttribute('aria-current',k===cur?'true':'false');});
+      Array.prototype.forEach.call(tabs,function(b,k){
+        b.setAttribute('aria-current',k===cur?'true':'false');
+        b.classList.remove('is-run');
+        if(k===cur&&!still){void b.offsetWidth; b.classList.add('is-run');}
+      });
     };
-    var restart=function(){if(timer){clearInterval(timer);} if(!still){timer=setInterval(function(){show(cur+1);},6500);}};
+    var restart=function(){if(timer){clearInterval(timer);} if(!still){timer=setInterval(function(){show(cur+1);},6500);} show(cur);};
     show(0); restart();
     // 圖片載入失敗時那張會被移除，重新整理圓點
     if(window.MutationObserver){new MutationObserver(function(){show(cur);}).observe(media,{childList:true});}
